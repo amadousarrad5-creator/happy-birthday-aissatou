@@ -1,0 +1,24 @@
+============================================================
+DÉPOSEZ VOS PHOTOS ICI
+============================================================
+
+Copiez vos images dans ce dossier avec EXACTEMENT ces noms :
+
+    photo1.jpg
+    photo2.jpg
+    photo3.jpg
+    photo4.jpg
+    photo5.jpg
+
+Le site les affichera automatiquement dans l’album (les cadres
+« Photo 1 »…« Photo 5 » sont des emplacements temporaires).
+
+Conseils :
+- Format JPG ou PNG (le WebP fonctionne aussi).
+- Photos en portrait conseillées (le site cadre automatiquement
+  au format 4:5 sans déformer l’image).
+- Pour changer de légende, ouvrez index.html et modifiez le
+  texte entre <figcaption>...</figcaption> sous chaque photo.
+
+Autres noms/extensions possibles : éditez les lignes
+src="assets/images/photoN.jpg" dans index.html.
