@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre et description du site -->
+  <title>Happy Birthday Aissatou — 22 décembre</title>
+  <meta name="description" content="Un petit univers rose poudré et or champagne créé spécialement pour l’anniversaire d’Aissatou Diallo, le 22 décembre : souvenirs, lettre dorée et surprise finale.">
+  <meta name="theme-color" content="#fdf3ee">
+
+  <!-- Petite icône dorée (monogramme « A ») affichée dans l’onglet du navigateur -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23fdf3ee' stroke='%23c9a45c' stroke-width='4'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%237c3049' font-family='Georgia,serif' font-style='italic'%3EA%3C/text%3E%3C/svg%3E">
+
+  <!--
+    Typographies élégantes.
+    Si le site est ouvert sans connexion internet, le navigateur utilisera
+    automatiquement les polices de secours (Georgia, serif…) : le site reste beau.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style du site -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    Si JavaScript est désactivé, toutes les sections restent lisibles :
+    le cadeau ne doit jamais être bloqué.
+  -->
+  <noscript>
+    <style>
+      [data-locked] { display: block !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .lettre-plier { grid-template-rows: 1fr !important; }
+      .enveloppe-rabat { transform: rotateX(180deg); }
+      .enveloppe-sceau { opacity: 0; }
+      .mot { opacity: 1 !important; }
+      #musiqueBar { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+  <!-- Fond animé : étoiles scintillantes, poussière dorée et confettis (canvas) -->
+  <canvas id="canvas-etoiles" aria-hidden="true"></canvas>
+
+  <!-- Halos de lumière dorée en arrière-plan -->
+  <div class="halo halo-1" aria-hidden="true"></div>
+  <div class="halo halo-2" aria-hidden="true"></div>
+
+  <!-- Fine barre de progression dorée en haut de page -->
+  <div id="barre-progression" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ============================================================
+         ÉTAPE 1 — PAGE D’ACCUEIL
+         ============================================================ -->
+    <section id="accueil" class="hero">
+      <div class="hero-orb" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <p class="hero-kicker reveal visible">
+          <span class="kicker-line" aria-hidden="true"></span>
+          ✦ 22 décembre — un jour pas comme les autres ✦
+          <span class="kicker-line" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="hero-titre">
+          <span class="hero-titre-ligne">Happy Birthday</span>
+          <span class="hero-prenom">Aissatou</span>
+        </h1>
+
+        <div class="ornement" aria-hidden="true">
+          <span class="ornement-trait"></span><span class="ornement-etoile">✦</span><span class="ornement-trait"></span>
+        </div>
+
+        <p class="hero-message">
+          « Aissatou, ce petit univers a été créé spécialement pour toi.
+          Chaque image et chaque mot portent une pensée particulière. »
+        </p>
+
+        <!-- Bouton principal : déclenche l’ouverture du cadeau (et la musique) -->
+        <button id="btn-cadeau" class="btn-or" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M20 7h-2.2c.5-.4.8-.9.8-1.5C18.6 4.1 17.5 3 16.1 3c-1.7 0-3 1.9-3.8 3h-.6C10.9 4.9 9.6 3 7.9 3 6.5 3 5.4 4.1 5.4 5.5c0 .6.3 1.1.8 1.5H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1Zm-4-2.8c.7 0 1.2.5 1.2 1.1 0 .4-.3.7-.7.9-.2 0-1 0-2.2.1.6-1 1.2-2.1 1.7-2.1ZM8.5 6.3C7.3 6.2 6.5 6.2 6.3 6.2c-.4-.2-.7-.5-.7-.9 0-.6.5-1.1 1.2-1.1.5 0 1.1 1.1 1.7 2.1ZM3 12.5v8a1 1 0 0 0 1 1h7v-9H3Zm10 0v9h7a1 1 0 0 0 1-1v-8h-8Z"/>
+          </svg>
+          Ouvrir mon cadeau
+        </button>
+
+        <p class="hero-hint">✦ Monte le son, l’expérience n’en sera que plus belle ✦</p>
+
+        <!-- Apparaît après l’ouverture : permet de redescendre vers l’album -->
+        <button id="btn-decouvrir" class="btn-ghost" type="button" hidden>
+          Découvrir mes souvenirs
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <div class="hero-defilement" id="hero-defilement" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÉTAPE 2 — ALBUM PHOTO ANIMÉ
+         Pour ajouter vos photos : déposez-les dans assets/images/
+         sous les noms photo1.jpg à photo5.jpg (voir README.md).
+         Les cadres ci-dessous sont des emplacements temporaires
+         élégants, remplacés automatiquement dès que l’image existe.
+         ============================================================ -->
+    <section id="album" class="section" data-locked hidden>
+      <div class="section-inner">
+
+        <header class="section-head reveal">
+          <p class="section-kicker">✦ Souvenirs précieux ✦</p>
+          <h2 class="section-title">Un album rien que pour toi</h2>
+          <p class="section-intro">
+            Chaque image raconte un moment, un sourire, une étincelle de bonheur.
+            Voici quelques-uns de tes plus beaux souvenirs.
+          </p>
+        </header>
+
+        <div class="album-grid">
+
+          <!-- — Photo 1 — -->
+          <figure class="photo-frame reveal">
+            <div class="photo-media">
+              <div class="photo-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="M21 16.5 16 11.5 7 20.5"/>
+                </svg>
+                <strong>Photo 1</strong>
+                <span>assets/images/photo1.jpg</span>
+              </div>
+              <img class="photo-img" src="assets/images/photo1.jpg" alt="Photo souvenir 1 d’Aissatou" style="object-position: 50% 18%" loading="lazy">
+            </div>
+            <!-- ✏️ Légende modifiable : remplacez simplement le texte ci-dessous -->
+            <figcaption>Un sourire inoubliable</figcaption>
+          </figure>
+
+          <!-- — Photo 2 — -->
+          <figure class="photo-frame reveal" style="--d:.12s">
+            <div class="photo-media">
+              <div class="photo-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="M21 16.5 16 11.5 7 20.5"/>
+                </svg>
+                <strong>Photo 2</strong>
+                <span>assets/images/photo2.jpg</span>
+              </div>
+              <img class="photo-img" src="assets/images/photo2.jpg" alt="Photo souvenir 2 d’Aissatou" style="object-position: 50% 35%" loading="lazy">
+            </div>
+            <!-- ✏️ Légende modifiable -->
+            <figcaption>Élégante et rayonnante</figcaption>
+          </figure>
+
+          <!-- — Photo 3 — -->
+          <figure class="photo-frame reveal" style="--d:.24s">
+            <div class="photo-media">
+              <div class="photo-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="M21 16.5 16 11.5 7 20.5"/>
+                </svg>
+                <strong>Photo 3</strong>
+                <span>assets/images/photo3.jpg</span>
+              </div>
+              <img class="photo-img" src="assets/images/photo3.jpg" alt="Photo souvenir 3 d’Aissatou" style="object-position: 50% 25%" loading="lazy">
+            </div>
+            <!-- ✏️ Légende modifiable -->
+            <figcaption>Une soirée inoubliable</figcaption>
+          </figure>
+
+          <!-- — Photo 4 — -->
+          <figure class="photo-frame reveal" style="--d:.12s">
+            <div class="photo-media">
+              <div class="photo-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="M21 16.5 16 11.5 7 20.5"/>
+                </svg>
+                <strong>Photo 4</strong>
+                <span>assets/images/photo4.jpg</span>
+              </div>
+              <img class="photo-img" src="assets/images/photo4.jpg" alt="Photo souvenir 4 d’Aissatou" style="object-position: 50% 45%" loading="lazy">
+            </div>
+            <!-- ✏️ Légende modifiable -->
+            <figcaption>Un beau moment partagé</figcaption>
+          </figure>
+
+          <!-- — Photo 5 — -->
+          <figure class="photo-frame reveal" style="--d:.24s">
+            <div class="photo-media">
+              <div class="photo-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <circle cx="8.5" cy="9.5" r="1.6"/>
+                  <path d="M21 16.5 16 11.5 7 20.5"/>
+                </svg>
+                <strong>Photo 5</strong>
+                <span>assets/images/photo5.jpg</span>
+              </div>
+              <img class="photo-img" src="assets/images/photo5.jpg" alt="Photo souvenir 5 d’Aissatou" style="object-position: 50% 12%" loading="lazy">
+            </div>
+            <!-- ✏️ Légende modifiable -->
+            <figcaption>Le jour tant attendu — 22 décembre ✦</figcaption>
+          </figure>
+
+        </div>
+
+        <!--
+          Petit mot pour le propriétaire du site (à supprimer après l’ajout des photos :
+          le site le masque automatiquement quand les 5 photos sont présentes).
+        -->
+        <p class="album-note reveal" id="album-note">
+          Emplacements temporaires — les photos seront ajoutées dans le dossier
+          <code>assets/images/</code> (<code>photo1.jpg</code> à <code>photo5.jpg</code>).
+        </p>
+
+        <div class="section-cta reveal">
+          <button id="btn-vers-lettre" class="btn-or" type="button">
+            Ouvrir la lettre
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÉTAPE 3 — ENVELOPPE DORÉE ET LETTRE
+         ============================================================ -->
+    <section id="lettre-section" class="section" data-locked hidden>
+      <div class="section-inner">
+
+        <header class="section-head reveal">
+          <p class="section-kicker">✦ Un mot pour toi ✦</p>
+          <h2 class="section-title">Une enveloppe dorée</h2>
+          <p class="section-intro">
+            Une lettre a été glissée dans cette enveloppe, rien que pour toi.
+            Clique dessus pour l’ouvrir.
+          </p>
+        </header>
+
+        <div class="enveloppe-zone reveal">
+          <button id="enveloppeBtn" class="enveloppe-btn" type="button"
+                  aria-expanded="false" aria-controls="lettreComplete"
+                  aria-label="Ouvrir l’enveloppe dorée et lire la lettre">
+            <span class="enveloppe" id="enveloppe" aria-hidden="true">
+              <span class="enveloppe-dos"></span>
+              <span class="enveloppe-apercu">
+                <span class="apercu-pour">Pour Aissatou</span>
+                <span class="apercu-lignes"></span>
+              </span>
+              <span class="enveloppe-poche"></span>
+              <span class="enveloppe-rabat"></span>
+              <span class="enveloppe-sceau">A</span>
+            </span>
+          </button>
+          <p class="enveloppe-hint" id="enveloppeHint">✦ Cliquez pour ouvrir ✦</p>
+        </div>
+
+        <!-- La lettre complète se déploie sous l’enveloppe -->
+        <div class="lettre-plier" id="lettreComplete">
+          <div class="lettre-interieur">
+            <article class="lettre-carte">
+              <div class="lettre-carte-inner">
+                <p class="lettre-ornement" aria-hidden="true">✦ ✦ ✦</p>
+
+                <p>Aissatou,</p>
+
+                <p>En ce jour particulier, je voulais t’offrir quelque chose de différent, un petit univers créé spécialement pour toi.</p>
+
+                <p>J’espère que cette journée t’apportera autant de joie que tu en mérites. Que chaque nouveau jour soit rempli de belles occasions, de réussites, de paix et de moments inoubliables.</p>
+
+                <p>Tu es une personne qui mérite d’être heureuse, de voir ses efforts récompensés et de réaliser les rêves qui lui tiennent à cœur.</p>
+
+                <p>Que cette nouvelle année de ta vie soit remplie de belles surprises, de nouvelles opportunités, de santé et de bonheur.</p>
+
+                <p>Continue de croire en toi, d’avancer et de poursuivre tes rêves.</p>
+
+                <p class="lettre-cloture">Joyeux anniversaire, Aissatou !</p>
+
+                <p class="lettre-signature">De la part d’une personne qui te souhaite sincèrement le meilleur.</p>
+
+                <div class="lettre-cta">
+                  <button id="btn-finale" class="btn-or" type="button">
+                    Découvrir la surprise finale
+                    <span aria-hidden="true">✦</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÉTAPE 4 — SURPRISE FINALE
+         ============================================================ -->
+    <section id="finale" class="section section-finale" data-locked hidden>
+      <div class="section-inner section-inner-finale">
+
+        <p class="section-kicker reveal">✦ Le moment tant attendu ✦</p>
+
+        <h2 class="grand-message" aria-label="Joyeux anniversaire Aissatou">
+          <span class="gm-ligne">
+            <span class="mot">JOYEUX</span>
+            <span class="mot">ANNIVERSAIRE</span>
+          </span>
+          <span class="gm-ligne gm-prenom">
+            <span class="mot">AISSATOU&nbsp;!</span>
+          </span>
+        </h2>
+
+        <blockquote class="citation reveal">
+          <p>« L’amitié double les joies et divise les peines par deux. »</p>
+          <cite>— Francis Bacon</cite>
+        </blockquote>
+
+        <div class="souhaits">
+          <div class="souhait reveal">
+            <span class="souhait-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 6.8 5.6 4.8 8.2 4.8c1.5 0 3 .8 3.8 2 .8-1.2 2.3-2 3.8-2 2.6 0 4.7 2 4.7 4.8 0 3.7-3.5 6.9-8.5 10.9Z"/></svg>
+            </span>
+            <h3>Bonheur</h3>
+            <p>Que chaque jour t’offre une raison de sourire.</p>
+          </div>
+          <div class="souhait reveal" style="--d:.12s">
+            <span class="souhait-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3.5 14.3 8.6l5.6.5-4.3 3.7 1.3 5.5L12 15.2l-4.9 3.1 1.3-5.5L4.1 9.1l5.6-.5L12 3.5Z"/></svg>
+            </span>
+            <h3>Réussite</h3>
+            <p>Que tes efforts soient enfin récompensés.</p>
+          </div>
+          <div class="souhait reveal" style="--d:.24s">
+            <span class="souhait-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 20c8.5.5 14-4.5 14.5-14C10.5 6.5 5 11.5 5 20Z"/><path d="M5 20c1.5-5.5 5-9 9.5-10.5"/></svg>
+            </span>
+            <h3>Santé</h3>
+            <p>Que la santé et la paix t’accompagnent toujours.</p>
+          </div>
+          <div class="souhait reveal" style="--d:.36s">
+            <span class="souhait-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/><path d="M17.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>
+            </span>
+            <h3>Tes rêves</h3>
+            <p>Que tout ce que tu souhaites devienne réalité.</p>
+          </div>
+        </div>
+
+        <p class="finale-cloture reveal">
+          Continue de briller, Aissatou — le meilleur est encore à venir. ✦
+        </p>
+
+        <!-- Signature discrète, en bas de page -->
+        <footer class="signature-finale reveal">
+          <span class="signature-trait" aria-hidden="true"></span>
+          <p>Amadou Sarra <span class="signature-alias">alias Boy Pikine</span></p>
+        </footer>
+
+        <div class="section-cta reveal">
+          <button id="btn-recommencer" class="btn-ghost" type="button">
+            ↺ Revoir le début
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!--
+    Musique d’ambiance.
+    Déposez votre fichier dans assets/audio/ sous le nom « musique.mp3 »
+    (voir README.md). Sans fichier, le site joue une douce musique de
+    piano générée automatiquement (voir js/script.js).
+    La lecture ne démarre qu’après le clic sur « Ouvrir mon cadeau ».
+  -->
+  <audio id="musique" src="assets/audio/musique.mp3" preload="none" loop></audio>
+
+  <!-- Barre de contrôle de la musique (apparaît après l’ouverture du cadeau) -->
+  <div id="musiqueBar" class="musique-bar" role="group" aria-label="Contrôle de la musique">
+    <button id="btn-musique" class="musique-btn" type="button" aria-label="Mettre la musique en pause" aria-pressed="true">
+      <svg class="icone-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <svg class="icone-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+    </button>
+    <span class="musique-label">Musique douce</span>
+    <input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume de la musique">
+  </div>
+
+  <!-- Script principal -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
